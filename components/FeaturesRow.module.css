@@ -1,0 +1,87 @@
+.featuresSection {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  scroll-snap-align: start;
+  padding: 4rem 0;
+}
+
+.featuresContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.titleArea h2 {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.titleArea p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  max-width: 90%;
+}
+
+.outlineBtn {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  border-radius: 30px;
+  background-color: transparent;
+  border: 1px solid var(--accent-neon);
+  color: var(--accent-neon);
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.outlineBtn:hover {
+  background-color: rgba(212, 255, 0, 0.1);
+  box-shadow: 0 0 15px rgba(212, 255, 0, 0.2);
+}
+
+.boxesArea {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.featureBox {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+  border-radius: 12px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.featureBox:hover {
+  transform: translateX(-10px);
+  border-color: var(--accent-neon);
+}
+
+.boxHeader {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--accent-neon);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.featureBox p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin: 0;
+}
+
+@media (max-width: 992px) {
+  .featuresContainer {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}

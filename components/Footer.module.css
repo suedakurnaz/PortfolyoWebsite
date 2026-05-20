@@ -1,0 +1,101 @@
+.footer {
+  background-color: #0a0a0a;
+  border-top: 1px solid var(--border-color);
+  padding: 6rem 0 3rem;
+}
+
+.footerContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem;
+}
+
+/* ÜST KISIM — BAŞLIK */
+.contactHeader {
+  text-align: center;
+}
+
+.contactHeader h2 {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.contactHeader p {
+  color: #888;
+  font-size: 1.1rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* İLETİŞİM LİNKLERİ */
+.contactLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.contactItem:hover {
+  border-color: var(--accent-neon);
+  background-color: rgba(212, 255, 0, 0.05);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(212, 255, 0, 0.15);
+}
+
+.contactIcon {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--accent-neon);
+  min-width: 28px;
+  text-align: center;
+}
+
+/* ALT BAR */
+.bottomBar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.bottomBar h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.copyright {
+  color: #555;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .contactLinks {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .bottomBar {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+}

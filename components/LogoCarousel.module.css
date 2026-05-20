@@ -1,0 +1,54 @@
+.carouselContainer {
+  width: 100%;
+  overflow: hidden;
+  background-color: transparent;
+  padding: 1.5rem 0;
+  position: relative;
+  z-index: 3;
+}
+
+.carouselTrack {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: scrollLeft 30s linear infinite;
+}
+
+.carouselContainer:hover .carouselTrack {
+  animation-play-state: paused;
+}
+
+.logoSlide {
+  width: 50px;
+  height: 50px;
+  margin: 0 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  /* Logolar RENKLİ — grayscale kaldırıldı */
+  transition: transform 0.3s ease;
+}
+
+.logoSlide:hover {
+  transform: scale(1.2);
+}
+
+.logoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (max-width: 768px) {
+  .logoSlide {
+    width: 40px;
+    height: 40px;
+    margin: 0 2rem;
+  }
+}

@@ -1,0 +1,136 @@
+.heroSection {
+  text-align: center;
+  padding-top: 5rem;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: start;
+}
+
+.heroWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ═══ SUEDA KURNAZ — aynı tarz, fotoğrafın iki yanında ═══ */
+.hugeBackgroundText {
+  font-size: clamp(3.5rem, 11vw, 9rem);
+  font-weight: 900;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-65%);
+  z-index: 1;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  gap: clamp(200px, 30vw, 400px);
+}
+
+@supports (-webkit-text-stroke: 1px) {
+  .hugeBackgroundText {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--accent-neon);
+    opacity: 0.45;
+  }
+}
+
+/* Her iki kelime de fotoğraf ile kenar arasında ortalanır */
+.nameWord {
+  flex: 1;
+  text-align: center;
+}
+
+/* ═══ Hover — Yanma Efekti ═══ */
+.hoverLetter {
+  display: inline-block;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: crosshair;
+  position: relative;
+}
+
+.hoverLetter:hover {
+  font-family: var(--font-bungee), sans-serif;
+  color: var(--accent-neon) !important;
+  -webkit-text-stroke: 0 !important;
+  transform: scale(1.2) translateY(-8px);
+  text-shadow: 
+    0 0 10px var(--accent-neon),
+    0 0 30px var(--accent-neon),
+    0 0 60px rgba(212, 255, 0, 0.5),
+    0 0 100px rgba(212, 255, 0, 0.3);
+  opacity: 1 !important;
+  z-index: 10;
+  filter: brightness(1.5);
+}
+
+/* Profil fotoğrafı — glass efekt yok */
+.profileContainer {
+  position: relative;
+  z-index: 2;
+  width: clamp(250px, 30vw, 380px);
+  height: clamp(300px, 40vw, 480px);
+  margin: 0 auto;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.profileImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(80%) contrast(1.1);
+  pointer-events: auto;
+}
+
+/* Ünvan Çubuğu */
+.titleBadge {
+  position: relative;
+  z-index: 3;
+  margin-top: 1.5rem;
+  padding: 0.8rem 2.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scrollArrow {
+  margin-top: 2rem;
+  font-size: 2rem;
+  color: var(--accent-neon);
+  animation: bounce 2s infinite;
+  z-index: 2;
+  position: relative;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-15px); }
+  60% { transform: translateY(-7px); }
+}
+
+@media (max-width: 768px) {
+  .hugeBackgroundText {
+    font-size: clamp(2rem, 12vw, 4rem);
+  }
+
+}

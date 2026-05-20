@@ -1,0 +1,104 @@
+.horizontalCard {
+  display: flex;
+  flex-direction: row;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  height: 291px; /* Figma ölçüsü */
+}
+
+.horizontalCard:hover {
+  transform: scale(1.02);
+  border-color: var(--accent-neon);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+.imageZone {
+  width: 398px; /* Figma ölçüsü */
+  min-width: 398px;
+  border-right: 1px solid var(--border-color);
+  background: #111;
+  padding: 1.5rem;
+}
+
+.thumbnailImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.thumbnail {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-dark);
+  border-radius: 8px;
+  border: 1px dashed #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.contentZone {
+  flex: 1;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: var(--accent-neon);
+}
+
+.desc {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.tagsContainer {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.modernTag {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.4rem 1rem;
+  background-color: transparent;
+  border: 1px solid var(--text-secondary);
+  color: var(--text-secondary);
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.horizontalCard:hover .modernTag {
+  border-color: var(--accent-neon);
+  color: var(--text-primary);
+}
+
+@media (max-width: 992px) {
+  .horizontalCard {
+    flex-direction: column;
+    height: auto;
+  }
+  .imageZone {
+    width: 100%;
+    min-width: unset;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    aspect-ratio: 16/9;
+  }
+  .contentZone {
+    width: 100%;
+  }
+}

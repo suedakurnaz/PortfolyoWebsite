@@ -1,0 +1,87 @@
+.gallerySection {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 0;
+  position: relative;
+  scroll-snap-align: start;
+}
+
+.galleryTitle {
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 800;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.5rem;
+}
+
+.galleryItem {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--bg-card);
+  transition: transform 0.3s ease;
+  border: 1px solid var(--border-color);
+}
+
+.galleryItem:hover {
+  transform: scale(1.05);
+  z-index: 2;
+  border-color: var(--accent-neon);
+}
+
+.galleryItem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.emptyGallery {
+  padding: 4rem;
+  text-align: center;
+  border: 2px dashed #444;
+  border-radius: 12px;
+  color: #888;
+}
+
+.moreButtonBox {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background-color: var(--accent-neon);
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 800;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  font-size: 0.85rem;
+  text-align: center;
+  gap: 1rem;
+}
+
+.moreButtonBox:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(212, 255, 0, 0.4);
+}
+
+@media (max-width: 1200px) {
+  .galleryGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .galleryGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
